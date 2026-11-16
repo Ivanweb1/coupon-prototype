@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ВСЕКУПОНЫ — презентация для партнёров</title>
 <!-- ==========================================================================
-     Презентация для партнёров — 12 слайдов 1920×1080 (созвон 13.11.2026)
+     Презентация для партнёров — 13 слайдов 1920×1080 (созвон 13.11.2026,
+     правки 16.11: скидка 20% по коду, слайд 7б «Клиент закрепляется за вами»)
      ==========================================================================
      Основа — PPTX заказчика «VSEKUPONY_partners_styled» (8 слайдов) и
      созвон 13.11. Стиль, шрифт, купонные контуры и скрипт — из deck-v4
@@ -16,9 +17,9 @@
      он заработает; плюс «сколько стоит вход» и «сколько времени займёт».
 
      Модули (data-for) — версия собирается адресной строкой:
-       без параметра — полная, 12 слайдов;
-       ?v=reg — региональные партнёры (агентства, СМИ): без слайда 7, 11 слайдов;
-       ?v=mp  — партнёры по маркетплейсам: без слайда 6, 11 слайдов.
+       без параметра — полная, 13 слайдов;
+       ?v=reg — региональные партнёры (агентства, СМИ): без слайда 7, 12 слайдов;
+       ?v=mp  — партнёры по маркетплейсам: без слайда 6, 12 слайдов.
 
      Цифры заказчика (созвон): региональный — 20% со всех размещений, 25% —
      с клиентов своего города; маркетплейсы — 15% со всех размещений; без
@@ -27,7 +28,7 @@
 
      Предложено Claude, ждёт подтверждения: пример расчёта (15 клиентов ×
      10 000 ₽ × 25% и 25 продавцов × 10 000 ₽ × 15% — оба 37 500 ₽, выше «от 30 тыс.» с обложки), состав «Всё дадим», цифры кабинета на последнем слайде,
-     «1 115 городов в плане запуска» (встреча 04.09).
+     «1 115 городов в плане запуска» (встреча 04.09); тексты слайда 7б (16.11).
 
      PDF и PNG — python social-kit/render-deck.py --src deck-partners [--v reg|mp].
      ========================================================================== -->
@@ -1048,6 +1049,23 @@ a{color:inherit;text-decoration:none}
 .mplogos img{width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 14px 26px -18px rgba(40,10,8,.45)}
 .mps .step__shot .tk{font-size:96px}
 .calc--w{top:880px;background:#fff}
+/* Правка 16.11: скидка 20% по коду партнёра — строка под шагами слайда 7 */
+.mps__note{position:absolute;left:150px;right:150px;top:794px;display:flex;align-items:center;gap:18px;font-size:27px;font-weight:700;color:#fff}
+.mps__note .tk{font-size:26px;color:var(--brand)}
+.mps__note .tk .tk__bg{fill:#fff}
+/* Слайд 7б «Клиент закрепляется за вами» — шаги на белом */
+.pin .step{background:var(--surface)}
+.pin .step__cut{background:#fff}
+.pin__chat{position:relative;max-width:420px;padding:18px 24px;border-radius:22px 22px 22px 6px;background:#fff;font-size:22px;font-weight:700;line-height:1.3;box-shadow:0 14px 26px -20px rgba(40,10,8,.45)}
+.pin__chat small{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--ink-3)}
+.pin__link{margin:0;width:420px;padding:14px 30px 50px;background:#fff;box-shadow:0 14px 26px -20px rgba(40,10,8,.45)}
+.pin__link .rv__av{width:58px;height:58px}
+.pin__link .rv__av svg{width:30px;height:30px}
+.pin__link .rv__ln{top:43px}
+.pin__link .rv__pin{bottom:10px}
+.pin__months{display:flex;gap:12px}
+.pin__months span{width:74px;height:74px;border-radius:18px;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:21px;font-weight:800}
+.pin__months .is-more{background:#fff;color:var(--brand);font-size:30px}
 .foot--w{color:rgba(255,255,255,.9);top:996px}
 
 /* ---------- 8. Время ---------- */
@@ -1521,7 +1539,7 @@ a{color:inherit;text-decoration:none}
     <div class="cpn__l cpn__l--full">
       <div class="in in--w">
         <h2 class="h1">Один продукт&nbsp;— <span class="city">три выгоды</span></h2>
-        <p class="sub">Партнёры у&nbsp;нас разного профиля, и&nbsp;каждый находит в&nbsp;сервисе своё</p>
+        <p class="sub">Партнёрство с&nbsp;сервисом ВСЕКУПОНЫ&nbsp;— выгодное решение для&nbsp;бизнеса любого масштаба</p>
       </div>
     </div>
     <div class="gain">
@@ -1578,12 +1596,12 @@ a{color:inherit;text-decoration:none}
         <div class="fmt__h"><div><div class="fmt__t">Партнёр по&nbsp;маркетплейсам</div><div class="fmt__s">Передаёт свой код продавцам маркетплейсов</div></div>
           <div class="fmt__rate"><span class="tk">15%</span><span>с&nbsp;размещений</span></div></div>
         <ul>
-          <li><svg data-i="check"></svg>Рекламодатель получает скидку по&nbsp;коду, партнёр&nbsp;— вознаграждение</li>
+          <li><svg data-i="check"></svg>Рекламодатель получает скидку 20% по&nbsp;коду, партнёр&nbsp;— вознаграждение</li>
           <li><svg data-i="check"></svg>Личные коды и&nbsp;отчёты в&nbsp;кабинете</li>
           <li><svg data-i="check"></svg>Ежемесячные выплаты</li>
         </ul>
         <div class="fmt__k">Для кого</div>
-        <div class="fmt__who"><span>ООО</span><span>ИП</span><span>Самозанятые</span></div>
+        <div class="fmt__who"><span>Организации</span><span>ИП</span><span>Самозанятые</span></div>
       </div>
     </div>
   </section>
@@ -1640,8 +1658,45 @@ a{color:inherit;text-decoration:none}
         <div class="step__d">Со&nbsp;всех его размещений, выплаты ежемесячно</div>
       </div>
     </div>
+    <div class="mps__note"><span class="tk">−20%</span>Клиент получает скидку 20% после применения вашего кода</div>
     <div class="calc calc--w">25&nbsp;продавцов <i>×</i> 10&nbsp;000&nbsp;₽ в&nbsp;месяц <i>×</i> 15% <em>пример расчёта</em><b>= 37&nbsp;500&nbsp;₽ в&nbsp;месяц</b></div>
     <div class="foot foot--w">Личные коды и&nbsp;отчёты&nbsp;— в&nbsp;кабинете партнёра</div>
+  </section>
+
+  <!-- ===================== 7б. Закрепление клиента [все] (правка 16.11) ===================== -->
+  <section class="slide" id="p7b">
+    <div class="cpn__l cpn__l--full">
+      <div class="in in--w">
+        <h2 class="h1">Клиент закрепляется <span class="city">за&nbsp;вами</span></h2>
+        <p class="sub">С&nbsp;первого контакта рекламодатель&nbsp;— ваш: процент идёт со&nbsp;всех его размещений</p>
+      </div>
+    </div>
+    <div class="mps pin">
+      <div class="step">
+        <div class="step__shot"><div class="pin__chat">Добавим к&nbsp;рекламе купон на&nbsp;ВСЕКУПОНАХ?<small>Вы · первый контакт</small></div></div>
+        <i class="step__cut step__cut--l"></i><i class="step__cut step__cut--r"></i>
+        <div class="step__h"><span class="step__n">1</span><div class="step__t">Первый контакт</div></div>
+        <div class="step__d">Вы&nbsp;рассказали клиенту о&nbsp;сервисе и&nbsp;передали свой код</div>
+      </div>
+      <div class="step">
+        <div class="step__shot"><div class="rv rv--link pin__link">
+          <div class="rv__who"><span class="rv__av is-me" data-ic="user"></span><b>Вы</b></div>
+          <i class="rv__ln"></i>
+          <div class="rv__who"><span class="rv__av is-cl" data-ic="shop"></span><b>Клиент</b></div>
+          <div class="rv__pin"><svg data-i="check"></svg>Закреплён за&nbsp;вами</div>
+        </div></div>
+        <i class="step__cut step__cut--l"></i><i class="step__cut step__cut--r"></i>
+        <div class="step__h"><span class="step__n">2</span><div class="step__t">Клиент за&nbsp;вами</div></div>
+        <div class="step__d">Закрепление видно в&nbsp;кабинете партнёра&nbsp;— клиент не&nbsp;уйдёт к&nbsp;другому партнёру</div>
+      </div>
+      <div class="step">
+        <div class="step__shot"><div class="pin__months"><span>апр</span><span>май</span><span>июн</span><span>июл</span><span class="is-more">…</span></div></div>
+        <i class="step__cut step__cut--l"></i><i class="step__cut step__cut--r"></i>
+        <div class="step__h"><span class="step__n">3</span><div class="step__t">Процент каждый месяц</div></div>
+        <div class="step__d">Клиент продлевает и&nbsp;размещает новые купоны&nbsp;— вознаграждение ваше</div>
+      </div>
+    </div>
+    <div class="calc">Первый контакт в&nbsp;марте <i>→</i> размещения в&nbsp;апреле, мае, июне… <em>пример</em><b>каждый месяц&nbsp;— ваш процент</b></div>
   </section>
 
   <!-- ===================== 8. Сколько времени займёт [все] ===================== -->
