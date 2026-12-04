@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Визитки «Все купоны» — Figma Export (F1, F2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #DD443C;
+    --dark: #161618;
+    --ink: #1B1B1B;
+    --ink-2: #565656;
+    --ink-3: #767676;
+    --canvas: #EFEFEF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    padding: 40px;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .board {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 932px;
+    margin: 0 auto;
+  }
+
+  .row {
+    display: flex;
+    gap: 32px;
+  }
+
+  /* Карточка 90×50 мм в масштабе 5px = 1mm -> 450×250px.
+     Никаких clip-path и CSS-масок: вырезы сделаны реальными векторными SVG-путями. */
+  .card {
+    position: relative;
+    width: 450px;
+    height: 250px;
+    flex: none;
+    background: transparent;
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    width: 450px;
+    height: 250px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 225px;
+    z-index: 2;
+  }
+
+  .half--l {
+    left: 0;
+    padding: 22px 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .half--r {
+    right: 0;
+    padding: 21px 22px 21px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Лицо: бренд с шариком */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand__ball {
+    height: 52px;
+    width: auto;
+    display: block;
+    flex: none;
+  }
+  .brand__txt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand__url {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .brand__tag {
+    font-size: 8.6px;
+    font-weight: 500;
+    line-height: 1.18;
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .card--f2f .brand__tag {
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  /* Лицо: контакты */
+  .who {
+    margin-top: 17px;
+  }
+  .who__name {
+    font-size: 22.5px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    color: #FFFFFF;
+  }
+  .who__role {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 6px;
+  }
+  .card--f2f .who__role {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .ct {
+    list-style: none;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    font-size: 11.75px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .card--f2f .ct {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .ct__main {
+    font-size: 14.75px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* Правый корешок с QR */
+  .stub-kicker {
+    font-size: 8.25px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .stub-kicker--inv {
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .qr {
+    display: block;
+    line-height: 0;
+  }
+  .qr img {
+    width: 132px;
+    height: 132px;
+    display: block;
+  }
+  .qr--card {
+    background: #FFFFFF;
+    padding: 9px;
+    border-radius: 11px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+  }
+  .qr--card img {
+    width: 118px;
+    height: 118px;
+  }
+  .stub-foot {
+    text-align: center;
+  }
+  .stub-url {
+    font-size: 12.25px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--brand);
+    line-height: 1.1;
+  }
+  .stub-sub {
+    font-size: 8.25px;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+  .stub-foot--inv .stub-url {
+    color: #FFFFFF;
+  }
+  .stub-foot--inv .stub-sub {
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  /* F1 Оборот — левая часть */
+  .f1b-l {
+    padding: 21px 21px 21px 23px;
+    justify-content: space-between;
+    color: #FFFFFF;
+  }
+  .f1b-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .f1b-ball {
+    height: 71px;
+    width: auto;
+    display: block;
+    flex: none;
+  }
+  .f1b-url {
+    font-size: 16.25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .f1b-tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 5.5px;
+  }
+  .f1b-div {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.28);
+    margin: 9px 0;
+  }
+  .pts {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8.5px;
+  }
+  .pts li {
+    position: relative;
+    padding-left: 13px;
+    font-size: 9.4px;
+    font-weight: 400;
+    line-height: 1.26;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .pts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4.5px;
+    width: 5.5px;
+    height: 5.5px;
+    border-radius: 50%;
+    background: #FFFFFF;
+  }
+  .pts b {
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* F1 Оборот — правая часть (купон-приколюха) */
+  .f1b-r {
+    padding: 17px 17px 17px 21px;
+    justify-content: stretch;
+    align-items: stretch;
+  }
+  .perk {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.75px dashed rgba(221, 68, 60, 0.45);
+    border-radius: 11px;
+    padding: 14px 13px 12px;
+    text-align: center;
+    background: #FFFBFB;
+  }
+  .ticket-svg {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 116px;
+    height: 18px;
+  }
+  .ticket-svg svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ticket-svg span {
+    position: relative;
+    z-index: 1;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .perk__mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .perk__val {
+    font-size: 57px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--brand);
+  }
+  .perk__desc {
+    font-size: 10.25px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+  .perk__foot {
+    width: 100%;
+  }
+  .barcode {
+    width: 100%;
+    height: 20px;
+    color: #1B1B1B;
+    display: block;
+    opacity: 0.85;
+  }
+  .perk__hint {
+    font-size: 6.25px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    margin-top: 4.5px;
+    white-space: nowrap;
+  }
+
+  /* F2 Оборот — левая часть */
+  .f2b-l {
+    color: #FFFFFF;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 20px 20px 22px;
+    gap: 9px;
+  }
+  .f2b-hero-ball {
+    height: 112px;
+    width: auto;
+    display: block;
+  }
+  .f2b-url {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .f2b-tag {
+    font-size: 9.25px;
+    font-weight: 500;
+    line-height: 1.22;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  /* F2 Оборот — правая часть */
+  .f2b-r {
+    padding: 19px 19px 19px 23px;
+    align-items: stretch;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .f2b-h {
+    font-size: 13.25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--dark);
+  }
+  .f2b-sub {
+    font-size: 8.6px;
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+  .f2b-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .f2b-chips span {
+    font-size: 7.9px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--dark);
+    background: #F2F2F3;
+    border-radius: 4.5px;
+    padding: 4.5px 6.75px;
+    white-space: nowrap;
+  }
+  .f2-perk {
+    background: var(--dark);
+    color: #FFFFFF;
+    border-radius: 11px;
+    padding: 12.5px 13px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+  }
+  .f2-perk__top {
+    display: flex;
+    align-items: center;
+    gap: 7.5px;
+  }
+  .ticket-svg--sm {
+    width: 44px;
+    height: 16px;
+    flex: none;
+  }
+  .ticket-svg--sm span {
+    font-size: 8.5px;
+    letter-spacing: 0;
+  }
+  .f2-perk__lbl {
+    font-size: 7.1px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+  }
+  .f2-perk__desc {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .f2-perk__desc b {
+    color: #FF6B63;
+    font-weight: 800;
+  }
+  .f2-perk__hint {
+    font-size: 6.1px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.55);
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
+    padding-top: 5.5px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<main class="board">
+
+  <!-- ==================== F1 ==================== -->
+  <div class="row">
+    <!-- F1 Лицо -->
+    <div class="card card--f1f" id="f1-front">
+      <svg class="card-bg" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 0 H211 A14 14 0 0 0 225 14 V236 A14 14 0 0 0 211 250 H15 A15 15 0 0 1 0 235 V15 A15 15 0 0 1 15 0 Z" fill="#DD443C"/>
+        <path d="M239 0 H435 A15 15 0 0 1 450 15 V235 A15 15 0 0 1 435 250 H239 A14 14 0 0 0 225 236 V14 A14 14 0 0 0 239 0 Z" fill="#FFFFFF"/>
+        <line x1="222" y1="20" x2="222" y2="230" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8.4"/>
+      </svg>
+      <div class="half half--l">
+        <div class="brand">
+          <img class="brand__ball" src="assets/brand/logo-white.png" alt="Все купоны">
+          <div class="brand__txt">
+            <div class="brand__url">vsekupony.ru</div>
+            <div class="brand__tag">Федеральный сервис<br>специальных предложений</div>
+          </div>
+        </div>
+        <div class="who">
+          <div class="who__name">Вильгельм<br>Кромм</div>
+          <div class="who__role">Генеральный директор</div>
+        </div>
+        <ul class="ct">
+          <li class="ct__main">8 920 249-98-29</li>
+          <li>business@vsekupony.ru</li>
+        </ul>
+      </div>
+      <div class="half half--r">
+        <div class="stub-kicker">КУПОН · ДЛЯ БИЗНЕСА</div>
+        <span class="qr"><img src="assets/brand/card/qr.svg" alt="QR vsekupony.ru"></span>
+        <div class="stub-foot">
+          <div class="stub-url">vsekupony.ru</div>
+          <div class="stub-sub">Наведите камеру телефона</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1 Оборот -->
+    <div class="card card--f1b" id="f1-back">
+      <svg class="card-bg" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 0 H211 A14 14 0 0 0 225 14 V236 A14 14 0 0 0 211 250 H15 A15 15 0 0 1 0 235 V15 A15 15 0 0 1 15 0 Z" fill="#DD443C"/>
+        <path d="M239 0 H435 A15 15 0 0 1 450 15 V235 A15 15 0 0 1 435 250 H239 A14 14 0 0 0 225 236 V14 A14 14 0 0 0 239 0 Z" fill="#FFFFFF"/>
+        <line x1="222" y1="20" x2="222" y2="230" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8.4"/>
+      </svg>
+      <div class="half half--l f1b-l">
+        <div class="f1b-head">
+          <img class="f1b-ball" src="assets/brand/logo-white.png" alt="Все купоны">
+          <div>
+            <div class="f1b-url">vsekupony.ru</div>
+            <div class="f1b-tag">Федеральный сервис<br>специальных<br>предложений</div>
+          </div>
+        </div>
+        <div class="f1b-div"></div>
+        <ul class="pts">
+          <li><b>Покупателям</b> — скидки и промокоды бесплатно, без регистрации</li>
+          <li><b>Бизнесу</b> — запуск акции за 10&nbsp;мин с&nbsp;AI, клиенты со&nbsp;спросом</li>
+          <li><b>Вся Россия</b> — города, регионы и&nbsp;маркетплейсы в&nbsp;одной ленте</li>
+        </ul>
+      </div>
+      <div class="half half--r f1b-r">
+        <div class="perk">
+          <div class="ticket-svg">
+            <svg viewBox="0 0 116 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 0 H112 A4 4 0 0 1 116 4 V6.2 A2.8 2.8 0 0 0 116 11.8 V14 A4 4 0 0 1 112 18 H4 A4 4 0 0 1 0 14 V11.8 A2.8 2.8 0 0 0 0 6.2 V4 A4 4 0 0 1 4 0 Z" fill="#DD443C"/>
+            </svg>
+            <span>КУПОН ПАРТНЁРА</span>
+          </div>
+          <div class="perk__mid">
+            <div class="perk__val">0&nbsp;₽</div>
+            <div class="perk__desc">Первое размещение<br>вашей акции — бесплатно</div>
+          </div>
+          <div class="perk__foot">
+            <svg class="barcode" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="currentColor" d="M0 0h2v18H0zm4 0h1v18H4zm3 0h3v18H7zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm2 0h3v18h-3zm5 0h2v18h-2zm4 0h1v18h-1zm3 0h2v18h-2zm4 0h3v18h-3zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h3v18h-3zm5 0h1v18h-1zm2 0h2v18h-2zm4 0h3v18h-3zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h3v18h-3zm5 0h2v18h-2zm4 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h3v18h-3zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h2v18h-2zm4 0h1v18h-1zm3 0h2v18h-2z"/>
+            </svg>
+            <div class="perk__hint">ОТОРВИ ПО ЛИНИИ · ПОКАЖИ ПРИ ВСТРЕЧЕ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== F2 ==================== -->
+  <div class="row">
+    <!-- F2 Лицо -->
+    <div class="card card--f2f" id="f2-front">
+      <svg class="card-bg" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 0 H211 A14 14 0 0 0 225 14 V236 A14 14 0 0 0 211 250 H15 A15 15 0 0 1 0 235 V15 A15 15 0 0 1 15 0 Z" fill="#161618"/>
+        <path d="M239 0 H435 A15 15 0 0 1 450 15 V235 A15 15 0 0 1 435 250 H239 A14 14 0 0 0 225 236 V14 A14 14 0 0 0 239 0 Z" fill="#DD443C"/>
+        <line x1="225" y1="20" x2="225" y2="230" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8.4"/>
+      </svg>
+      <div class="half half--l">
+        <div class="brand">
+          <img class="brand__ball" src="assets/brand/logo-red.png" alt="Все купоны">
+          <div class="brand__txt">
+            <div class="brand__url">vsekupony.ru</div>
+            <div class="brand__tag">Федеральный сервис<br>специальных предложений</div>
+          </div>
+        </div>
+        <div class="who">
+          <div class="who__name">Вильгельм<br>Кромм</div>
+          <div class="who__role">Генеральный директор</div>
+        </div>
+        <ul class="ct">
+          <li class="ct__main">8 920 249-98-29</li>
+          <li>business@vsekupony.ru</li>
+        </ul>
+      </div>
+      <div class="half half--r">
+        <div class="stub-kicker stub-kicker--inv">КУПОН · ДЛЯ БИЗНЕСА</div>
+        <span class="qr qr--card"><img src="assets/brand/card/qr.svg" alt="QR vsekupony.ru"></span>
+        <div class="stub-foot stub-foot--inv">
+          <div class="stub-url">vsekupony.ru</div>
+          <div class="stub-sub">Наведите камеру телефона</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F2 Оборот -->
+    <div class="card card--f2b" id="f2-back">
+      <svg class="card-bg" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 0 H211 A14 14 0 0 0 225 14 V236 A14 14 0 0 0 211 250 H15 A15 15 0 0 1 0 235 V15 A15 15 0 0 1 15 0 Z" fill="#DD443C"/>
+        <path d="M239 0 H435 A15 15 0 0 1 450 15 V235 A15 15 0 0 1 435 250 H239 A14 14 0 0 0 225 236 V14 A14 14 0 0 0 239 0 Z" fill="#FFFFFF"/>
+        <line x1="222" y1="20" x2="222" y2="230" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 8.4"/>
+      </svg>
+      <div class="half half--l f2b-l">
+        <img class="f2b-hero-ball" src="assets/brand/logo-white.png" alt="Все купоны">
+        <div class="f2b-url">vsekupony.ru</div>
+        <div class="f2b-tag">Федеральный сервис<br>специальных предложений</div>
+      </div>
+      <div class="half half--r f2b-r">
+        <div>
+          <div class="f2b-h">Скидки и акции бизнеса по&nbsp;всей России</div>
+          <div class="f2b-sub">Покупателям — бесплатно и&nbsp;без регистрации. Бизнесу — клиенты с&nbsp;реальным спросом.</div>
+          <div class="f2b-chips">
+            <span>Запуск за 10 мин</span>
+            <span>AI-помощник</span>
+            <span>Города и маркетплейсы</span>
+          </div>
+        </div>
+        <div class="f2-perk">
+          <div class="f2-perk__top">
+            <div class="ticket-svg ticket-svg--sm">
+              <svg viewBox="0 0 44 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.5 0 H40.5 A3.5 3.5 0 0 1 44 3.5 V5.5 A2.5 2.5 0 0 0 44 10.5 V12.5 A3.5 3.5 0 0 1 40.5 16 H3.5 A3.5 3.5 0 0 1 0 12.5 V10.5 A2.5 2.5 0 0 0 0 5.5 V3.5 A3.5 3.5 0 0 1 3.5 0 Z" fill="#DD443C"/>
+              </svg>
+              <span>−100%</span>
+            </div>
+            <span class="f2-perk__lbl">КУПОН ГЕНДИРЕКТОРА</span>
+          </div>
+          <div class="f2-perk__desc">Первое размещение — <b>0&nbsp;₽</b></div>
+          <div class="f2-perk__hint">ОТОРВИ ПО ЛИНИИ · ПОКАЖИ ПРИ ВСТРЕЧЕ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
